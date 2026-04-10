@@ -1,0 +1,40 @@
+experiment:
+  name: mnist_test
+  seed: 42
+  output_dir: outputs
+
+data:
+  image_root: data/raw
+  train_dir: data/raw/train
+  val_dir: data/raw/val
+  test_dir: data/raw/test
+  train_csv: null
+  val_csv: null
+  test_csv: null
+  num_classes: 10
+  class_names: []
+  image_size: 224
+  num_channels: 1
+  batch_size: 32
+  num_workers: 0
+  pin_memory: false
+  normalization_mean: [0.5]
+  normalization_std: [0.5]
+
+model:
+  name: baseline_cnn
+  dropout: 0.2
+
+train:
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  checkpoint_name: best.pt
+  log_interval: 10
+
+eval:
+  checkpoint_path: outputs/checkpoints/best.pt
+
+predict:
+  checkpoint_path: outputs/checkpoints/best.pt
+  top_k: 5

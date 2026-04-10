@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mmf-speckle-recognition"
+version = "0.1.0"
+description = "Research scaffold for multimode fiber output speckle recognition with deep learning."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "foey" }
+]
+dependencies = [
+  "numpy>=2.0.0",
+  "Pillow>=11.0.0",
+  "PyYAML>=6.0.0",
+  "torch>=2.10.0",
+  "torchaudio>=2.10.0",
+  "torchvision>=0.25.0",
+  "tqdm>=4.67.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.13.0",
+]
+
+[project.scripts]
+speckle-train = "mmf_speckle.cli.train:main"
+speckle-eval = "mmf_speckle.cli.evaluate:main"
+speckle-predict = "mmf_speckle.cli.predict:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mmf_speckle"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
