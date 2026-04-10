@@ -113,4 +113,3 @@ tests/                    Basic tests
 2. Update `configs/base.yaml` with the true class count and dataset paths.
 3. Run one baseline experiment and inspect logs.
 4. Replace the baseline CNN with a stronger model after the pipeline is stable.
-
